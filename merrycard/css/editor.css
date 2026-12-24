@@ -1,0 +1,1102 @@
+
+/* ==========================================
+   MERRYCARD EDITOR
+========================================== */
+
+.editor-page {
+  width: min(1440px, calc(100% - 56px));
+  margin: 0 auto;
+  padding: 54px 0 90px;
+  position: relative;
+  z-index: 1;
+}
+
+.editor-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 34px;
+}
+
+.editor-heading h1 {
+  font: 500 clamp(2.3rem, 4vw, 3.6rem)/1.12 var(--font-display);
+  letter-spacing: -0.04em;
+  margin: 12px 0 8px;
+}
+
+.editor-heading h1 em {
+  color: var(--gold);
+  font-weight: 400;
+}
+
+.editor-heading p {
+  color: var(--muted);
+}
+
+.back-link {
+  color: var(--gold-light);
+  font-size: 13px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+/* ==========================================
+   EDITOR LAYOUT
+========================================== */
+
+.editor-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 310px) minmax(360px, 1fr) minmax(240px, 280px);
+  gap: 22px;
+  align-items: stretch;
+}
+
+.editor-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(20, 39, 30, 0.94),
+    rgba(12, 23, 18, 0.96)
+  );
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 23px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.16);
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 23px;
+}
+
+.panel-heading.compact {
+  margin: 0 0 20px;
+}
+
+.panel-step {
+  width: 31px;
+  height: 31px;
+  border: 1px solid rgba(214, 181, 109, 0.4);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.panel-heading h2 {
+  font: 500 17px var(--font-display);
+  color: var(--cream);
+}
+
+.panel-heading p {
+  font-size: 11px;
+  color: var(--muted-dark);
+  margin-top: 2px;
+}
+
+/* ==========================================
+   EDITOR INPUTS
+========================================== */
+
+.field-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: #c5cfc4;
+  margin: 15px 0 7px;
+}
+
+.tools-panel input[type="text"],
+.tools-panel textarea {
+  width: 100%;
+  border: 1px solid rgba(224, 210, 174, 0.14);
+  background: rgba(4, 12, 8, 0.48);
+  border-radius: 8px;
+  color: var(--cream);
+  padding: 11px 12px;
+  font: 13px var(--font-body);
+  outline: none;
+  resize: vertical;
+  transition: border 0.2s;
+}
+
+.tools-panel input:focus,
+.tools-panel textarea:focus {
+  border-color: rgba(214, 181, 109, 0.65);
+}
+
+.tools-panel input::placeholder,
+.tools-panel textarea::placeholder {
+  color: #657468;
+}
+
+.panel-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 24px 0;
+}
+
+.color-field {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 7px 10px;
+  border: 1px solid rgba(224, 210, 174, 0.14);
+  background: rgba(4, 12, 8, 0.48);
+  border-radius: 8px;
+}
+
+.color-field input {
+  width: 30px;
+  height: 27px;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.color-field input::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.color-field input::-webkit-color-swatch {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+}
+
+.color-field span {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+
+.range-input {
+  width: 100%;
+  accent-color: var(--gold);
+}
+
+.reset-button {
+  margin-top: 22px;
+  background: none;
+  border: 0;
+  color: var(--gold-light);
+  font-size: 12px;
+  padding: 5px 0;
+  cursor: pointer;
+}
+
+/* ==========================================
+   PREVIEW AREA
+========================================== */
+
+.preview-area {
+  min-width: 0;
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    rgba(37, 70, 51, 0.33),
+    transparent 68%
+  );
+  border: 1px solid rgba(224, 210, 174, 0.09);
+  border-radius: 16px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 660px;
+}
+
+.preview-topline,
+.preview-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted-dark);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.preview-topline > span:first-child {
+  color: #cbd5c8;
+}
+
+.live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: #8bc49a;
+  border-radius: 50%;
+  margin-right: 7px;
+  box-shadow: 0 0 10px #8bc49a;
+}
+
+.preview-hint {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 11px;
+}
+
+.card-stage {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 28px 8px;
+}
+
+/* ==========================================
+   CHRISTMAS CARD BASE
+========================================== */
+
+.christmas-card {
+  --card-bg: #14251f;
+  --card-text: #f5ead7;
+  --card-accent: #c9aa72;
+
+  position: relative;
+  width: min(100%, 420px);
+  aspect-ratio: 4 / 5;
+  background: var(--card-bg);
+  color: var(--card-text);
+  overflow: hidden;
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.42);
+  display: grid;
+  place-items: center;
+  transition: background 0.2s;
+}
+
+.christmas-card::before,
+.christmas-card::after {
+  content: "";
+  position: absolute;
+  border: 1px solid var(--card-accent);
+  border-radius: 50%;
+  width: 280px;
+  height: 280px;
+  opacity: 0.12;
+}
+
+.christmas-card::before {
+  top: -205px;
+  right: -150px;
+}
+
+.christmas-card::after {
+  bottom: -215px;
+  left: -160px;
+}
+
+.card-inner-border {
+  position: absolute;
+  inset: 17px;
+  border: 1px solid var(--card-accent);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.card-top-star {
+  position: absolute;
+  top: 36px;
+  right: 42px;
+  color: var(--card-accent);
+  font-size: 22px;
+}
+
+.card-content {
+  position: relative;
+  z-index: 1;
+  width: 80%;
+  height: 80%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.card-kicker {
+  font-size: clamp(8px, 1.2vw, 10px);
+  letter-spacing: 0.24em;
+  color: var(--card-accent);
+  font-weight: 600;
+}
+
+.card-ornament {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 26px 0 17px;
+  color: var(--card-accent);
+}
+
+.card-ornament span {
+  width: 30px;
+  height: 1px;
+  background: var(--card-accent);
+  opacity: 0.7;
+}
+
+.card-ornament i {
+  font-style: normal;
+  font-size: 14px;
+}
+
+.card-title {
+  font: 500 clamp(34px, 4vw, 48px)/1.12 var(--font-display);
+  white-space: pre-line;
+  letter-spacing: -0.035em;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.card-rule {
+  width: 40px;
+  height: 1px;
+  background: var(--card-accent);
+  margin: 22px 0 17px;
+}
+
+.card-subtitle {
+  font: 400 clamp(11px, 1.3vw, 13px)/1.7 var(--font-body);
+  max-width: 250px;
+  opacity: 0.88;
+}
+
+.card-signature {
+  position: absolute;
+  bottom: 0;
+  font-size: 8px;
+  letter-spacing: 0.22em;
+  color: var(--card-accent);
+}
+
+.card-corner {
+  position: absolute;
+  width: 54px;
+  height: 54px;
+  border-color: var(--card-accent);
+  opacity: 0.55;
+}
+
+.corner-tl {
+  top: 25px;
+  left: 25px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+
+.corner-br {
+  bottom: 25px;
+  right: 25px;
+  border-bottom: 1px solid;
+  border-right: 1px solid;
+}
+
+/* ==========================================
+   EXPORT PANEL
+========================================== */
+
+.export-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.export-panel .panel-heading {
+  margin-bottom: 12px;
+}
+
+.export-art {
+  width: 100%;
+  height: 190px;
+  border-radius: 11px;
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(214, 181, 109, 0.13),
+      transparent 68%
+    ),
+    #0a1510;
+  display: grid;
+  place-items: center;
+  margin: 8px 0 24px;
+  overflow: hidden;
+}
+
+.export-mini-card {
+  width: 105px;
+  height: 137px;
+  background: #173b2d;
+  border: 1px solid rgba(214, 181, 109, 0.5);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #f4ead6;
+  transform: rotate(-5deg);
+  position: relative;
+}
+
+.export-mini-card::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(214, 181, 109, 0.45);
+}
+
+.export-mini-card span {
+  color: #d6b56d;
+  font-size: 13px;
+  margin-bottom: 9px;
+}
+
+.export-mini-card strong {
+  font: 500 18px/1.1 var(--font-display);
+  text-align: center;
+}
+
+.export-mini-card i {
+  width: 20px;
+  height: 1px;
+  background: #d6b56d;
+  margin-top: 12px;
+}
+
+.export-title {
+  font: 500 20px var(--font-display);
+  margin-bottom: 9px;
+}
+
+.export-description {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.download-button {
+  width: 100%;
+  margin-top: 23px;
+  padding: 14px 16px;
+  border: 1px solid #dfc27f;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #e5ca8a, #c5a45e);
+  color: #172219;
+  font-weight: 700;
+  font-size: 13px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  transition: transform 0.2s, filter 0.2s;
+  cursor: pointer;
+}
+
+.download-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.download-button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+  transform: none;
+}
+
+.download-button svg {
+  width: 18px;
+  height: 18px;
+}
+
+.export-note {
+  font-size: 10px;
+  color: var(--muted-dark);
+  text-align: center;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.export-tip {
+  display: flex;
+  gap: 10px;
+  padding: 13px;
+  margin-top: auto;
+  background: rgba(214, 181, 109, 0.07);
+  border: 1px solid rgba(214, 181, 109, 0.13);
+  border-radius: 8px;
+}
+
+.export-tip span {
+  color: var(--gold);
+  font-size: 17px;
+}
+
+.export-tip p {
+  font-size: 10px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* ==========================================
+   NEW REFERENCE-INSPIRED DESIGNS
+========================================== */
+
+.christmas-card[data-design="burgundy-snowflake"],
+.christmas-card[data-design="vintage-postcard"],
+.christmas-card[data-design="classic-christmas"],
+.christmas-card[data-design="midnight-christmas"],
+.christmas-card[data-design="vintage-holly"],
+.christmas-card[data-design="winter-wonderland"],
+.christmas-card[data-design="christmas-snowglobe"] {
+  --card-signature-size: 9px;
+}
+
+.christmas-card[data-design="burgundy-snowflake"] .card-signature,
+.christmas-card[data-design="vintage-postcard"] .card-signature,
+.christmas-card[data-design="classic-christmas"] .card-signature,
+.christmas-card[data-design="midnight-christmas"] .card-signature,
+.christmas-card[data-design="vintage-holly"] .card-signature,
+.christmas-card[data-design="winter-wonderland"] .card-signature,
+.christmas-card[data-design="christmas-snowglobe"] .card-signature {
+  font-size: var(--card-signature-size);
+  letter-spacing: 0.08em;
+  text-transform: none;
+  bottom: 8px;
+}
+
+/* ==========================================
+   1. BURGUNDY SNOWFLAKE
+========================================== */
+
+.christmas-card[data-design="burgundy-snowflake"] {
+  background:
+    radial-gradient(circle at 50% 25%, rgba(255,255,255,0.07), transparent 38%),
+    #852b3b;
+}
+
+.christmas-card[data-design="burgundy-snowflake"] .card-inner-border {
+  inset: 12px;
+  border: 1px solid rgba(255,245,230,0.18);
+  opacity: 1;
+}
+
+.christmas-card[data-design="burgundy-snowflake"] .card-content {
+  justify-content: flex-end;
+  padding-bottom: 45px;
+}
+
+.christmas-card[data-design="burgundy-snowflake"] .card-top-star {
+  top: 12%;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  font-size: 0;
+}
+
+.christmas-card[data-design="burgundy-snowflake"] .card-top-star::after {
+  content: "❄";
+  display: block;
+  font-size: clamp(115px, 17vw, 175px);
+  line-height: 1;
+  color: #fff9ed;
+  text-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.christmas-card[data-design="burgundy-snowflake"] .card-kicker {
+  color: #f2ddce;
+}
+
+.christmas-card[data-design="burgundy-snowflake"] .card-ornament {
+  display: none;
+}
+
+.christmas-card[data-design="burgundy-snowflake"] .card-title {
+  font-size: clamp(27px, 3.5vw, 38px) !important;
+}
+
+.christmas-card[data-design="burgundy-snowflake"] .card-rule {
+  width: 85%;
+  margin: 14px 0;
+}
+
+.christmas-card[data-design="burgundy-snowflake"] .card-subtitle {
+  font-size: 10px;
+  max-width: 240px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ==========================================
+   2. VINTAGE CHRISTMAS POSTCARD
+========================================== */
+
+.christmas-card[data-design="vintage-postcard"] {
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(255,255,255,0.08), transparent 55%),
+    #064b37;
+}
+
+.christmas-card[data-design="vintage-postcard"] .card-inner-border {
+  inset: 15px;
+  border: 2px dashed rgba(247,239,217,0.5);
+  opacity: 1;
+}
+
+.christmas-card[data-design="vintage-postcard"] .card-content {
+  justify-content: flex-start;
+  padding-top: 42px;
+}
+
+.christmas-card[data-design="vintage-postcard"] .card-top-star {
+  top: auto;
+  right: 13%;
+  bottom: 22%;
+  font-size: 40px;
+}
+
+.christmas-card[data-design="vintage-postcard"] .card-ornament {
+  margin: 13px 0;
+}
+
+.christmas-card[data-design="vintage-postcard"] .card-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(36px, 4vw, 49px) !important;
+}
+
+.christmas-card[data-design="vintage-postcard"] .card-rule {
+  display: none;
+}
+
+.christmas-card[data-design="vintage-postcard"] .card-subtitle {
+  background: #f7efd9;
+  color: #334a3b;
+  padding: 20px 14px;
+  margin-top: 22px;
+  border: 1px solid #d7c9a8;
+  font-family: var(--font-display);
+  font-style: italic;
+  box-shadow: 0 5px 12px rgba(0,0,0,0.15);
+}
+
+.christmas-card[data-design="vintage-postcard"] .card-subtitle::before {
+  content: "BEST WISHES";
+  display: block;
+  font: 600 8px var(--font-body);
+  letter-spacing: 0.2em;
+  margin-bottom: 9px;
+}
+
+/* ==========================================
+   3. CLASSIC CHRISTMAS TYPOGRAPHY
+========================================== */
+
+.christmas-card[data-design="classic-christmas"] {
+  background: linear-gradient(180deg, #fbf7f0 0%, #eee5d9 100%);
+}
+
+.christmas-card[data-design="classic-christmas"] .card-inner-border {
+  inset: 12px;
+  border: 1px solid rgba(143,23,34,0.2);
+  opacity: 1;
+}
+
+.christmas-card[data-design="classic-christmas"] .card-content {
+  justify-content: flex-start;
+  padding-top: 48px;
+}
+
+.christmas-card[data-design="classic-christmas"] .card-top-star {
+  top: auto;
+  right: auto;
+  left: 50%;
+  bottom: 18%;
+  transform: translateX(-50%);
+  font-size: 27px;
+}
+
+.christmas-card[data-design="classic-christmas"] .card-kicker {
+  color: #8f1722;
+  letter-spacing: 0.4em;
+}
+
+.christmas-card[data-design="classic-christmas"] .card-ornament {
+  margin: 16px 0 9px;
+}
+
+.christmas-card[data-design="classic-christmas"] .card-title {
+  color: #8f1722;
+  font-family: Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(40px, 5vw, 58px) !important;
+  letter-spacing: -0.07em;
+  text-transform: uppercase;
+  line-height: 0.95;
+}
+
+.christmas-card[data-design="classic-christmas"] .card-rule {
+  display: none;
+}
+
+.christmas-card[data-design="classic-christmas"] .card-subtitle {
+  color: #634b3d;
+  text-transform: uppercase;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  margin-top: 17px;
+}
+
+.christmas-card[data-design="classic-christmas"] .card-signature {
+  color: #8f1722;
+}
+
+/* ==========================================
+   4. MIDNIGHT CHRISTMAS
+========================================== */
+
+.christmas-card[data-design="midnight-christmas"] {
+  background:
+    radial-gradient(ellipse at 50% 43%, rgba(60,103,139,0.4), transparent 55%),
+    #101d3a;
+}
+
+.christmas-card[data-design="midnight-christmas"] .card-inner-border {
+  inset: 13px;
+  border: 1px solid rgba(248,237,218,0.45);
+  opacity: 1;
+}
+
+.christmas-card[data-design="midnight-christmas"] .card-content {
+  justify-content: flex-end;
+  padding-bottom: 38px;
+}
+
+.christmas-card[data-design="midnight-christmas"] .card-top-star {
+  top: 8%;
+  right: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 34px;
+}
+
+.christmas-card[data-design="midnight-christmas"] .card-top-star::before,
+.christmas-card[data-design="midnight-christmas"] .card-top-star::after {
+  content: "✦";
+  position: absolute;
+  color: #d9bd7a;
+  font-size: 17px;
+}
+
+.christmas-card[data-design="midnight-christmas"] .card-top-star::before {
+  left: -85px;
+  top: 40px;
+}
+
+.christmas-card[data-design="midnight-christmas"] .card-top-star::after {
+  right: -85px;
+  top: 65px;
+}
+
+.christmas-card[data-design="midnight-christmas"] .card-ornament {
+  display: none;
+}
+
+.christmas-card[data-design="midnight-christmas"] .card-title {
+  font-size: clamp(34px, 4.5vw, 50px) !important;
+}
+
+.christmas-card[data-design="midnight-christmas"] .card-subtitle {
+  margin-top: 18px;
+}
+
+/* ==========================================
+   5. VINTAGE HOLLY
+========================================== */
+
+.christmas-card[data-design="vintage-holly"] {
+  background: linear-gradient(145deg, #a62e32, #8f242c);
+}
+
+.christmas-card[data-design="vintage-holly"] .card-inner-border {
+  inset: 17px;
+  border: 7px solid #fff1df;
+  outline: 1px solid rgba(217,179,122,0.7);
+  outline-offset: 3px;
+  opacity: 1;
+}
+
+.christmas-card[data-design="vintage-holly"] .card-content {
+  justify-content: flex-end;
+  padding-bottom: 50px;
+}
+
+.christmas-card[data-design="vintage-holly"] .card-top-star {
+  top: auto;
+  bottom: 10%;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  font-size: 0;
+}
+
+.christmas-card[data-design="vintage-holly"] .card-top-star::after {
+  content: "❧";
+  font-size: 70px;
+  color: #d9b37a;
+}
+
+.christmas-card[data-design="vintage-holly"] .card-ornament {
+  display: none;
+}
+
+.christmas-card[data-design="vintage-holly"] .card-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(36px, 4.5vw, 52px) !important;
+}
+
+.christmas-card[data-design="vintage-holly"] .card-rule {
+  width: 55%;
+  margin: 14px 0;
+}
+
+.christmas-card[data-design="vintage-holly"] .card-subtitle {
+  font-family: var(--font-display);
+  font-style: italic;
+}
+
+/* ==========================================
+   6. WINTER WONDERLAND
+========================================== */
+
+.christmas-card[data-design="winter-wonderland"] {
+  background:
+    radial-gradient(ellipse at 50% 65%, #f9f5e9 0%, #dcebf0 65%);
+}
+
+.christmas-card[data-design="winter-wonderland"] .card-inner-border {
+  inset: 12px;
+  border: 5px double #315d83;
+  opacity: 1;
+}
+
+.christmas-card[data-design="winter-wonderland"] .card-content {
+  justify-content: flex-end;
+  padding-bottom: 50px;
+}
+
+.christmas-card[data-design="winter-wonderland"] .card-top-star {
+  top: 12%;
+  right: 14%;
+  color: #315d83;
+  font-size: 35px;
+}
+
+.christmas-card[data-design="winter-wonderland"] .card-ornament {
+  margin: 12px 0;
+}
+
+.christmas-card[data-design="winter-wonderland"] .card-title {
+  color: #9b2830;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(35px, 4.5vw, 50px) !important;
+}
+
+.christmas-card[data-design="winter-wonderland"] .card-rule {
+  display: none;
+}
+
+.christmas-card[data-design="winter-wonderland"] .card-subtitle {
+  color: #315d83;
+  margin-top: 15px;
+}
+
+/* ==========================================
+   7. CHRISTMAS SNOW GLOBE
+========================================== */
+
+.christmas-card[data-design="christmas-snowglobe"] {
+  background:
+    radial-gradient(circle at 50% 42%, #255e68 0%, #123b4a 68%);
+}
+
+.christmas-card[data-design="christmas-snowglobe"] .card-inner-border {
+  inset: 13px;
+  border: 1px solid rgba(255,240,212,0.4);
+  opacity: 1;
+}
+
+.christmas-card[data-design="christmas-snowglobe"] .card-content {
+  justify-content: flex-end;
+  padding-bottom: 38px;
+}
+
+.christmas-card[data-design="christmas-snowglobe"] .card-content::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 88%;
+  aspect-ratio: 1;
+  top: 3%;
+  left: 6%;
+  border-radius: 50%;
+  border: 5px solid rgba(255,240,212,0.8);
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255,255,255,0.2), transparent 28%),
+    linear-gradient(160deg, #386f75, #173e4c 72%);
+  box-shadow:
+    0 0 0 8px rgba(255,240,212,0.09),
+    0 12px 35px rgba(0,0,0,0.3);
+}
+
+.christmas-card[data-design="christmas-snowglobe"] .card-top-star {
+  top: 10%;
+  right: 15%;
+  color: #e4ad55;
+  font-size: 28px;
+}
+
+.christmas-card[data-design="christmas-snowglobe"] .card-ornament {
+  display: none;
+}
+
+.christmas-card[data-design="christmas-snowglobe"] .card-title {
+  font-size: clamp(30px, 4vw, 42px) !important;
+  color: #fff0d4;
+  text-shadow: 0 3px 12px rgba(0,0,0,0.3);
+}
+
+.christmas-card[data-design="christmas-snowglobe"] .card-rule {
+  margin: 13px 0;
+}
+
+.christmas-card[data-design="christmas-snowglobe"] .card-subtitle {
+  color: #fff0d4;
+}
+
+/* ==========================================
+   SIGNATURE
+========================================== */
+
+.christmas-card .card-signature {
+  z-index: 3;
+  max-width: 80%;
+  text-align: center;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   RESPONSIVE — TABLET
+========================================== */
+
+@media (max-width: 1100px) {
+  .editor-layout {
+    grid-template-columns: 280px minmax(340px, 1fr);
+  }
+
+  .export-panel {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 22px;
+    align-items: center;
+  }
+
+  .export-panel .panel-heading {
+    grid-column: 1 / -1;
+  }
+
+  .export-art {
+    display: none;
+  }
+
+  .export-tip {
+    margin: 0;
+  }
+
+  .download-button {
+    margin-top: 0;
+  }
+
+  .export-note {
+    margin: 0;
+  }
+}
+
+/* ==========================================
+   RESPONSIVE — MOBILE
+========================================== */
+
+@media (max-width: 720px) {
+  .editor-page {
+    width: min(calc(100% - 30px), 560px);
+    padding: 38px 0 60px;
+  }
+
+  .editor-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-bottom: 24px;
+  }
+
+  .editor-layout {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .preview-area {
+    grid-row: 1;
+    min-height: 530px;
+    padding: 17px;
+  }
+
+  .card-stage {
+    padding: 24px 0;
+  }
+
+  .christmas-card {
+    width: min(100%, 360px);
+  }
+
+  .editor-panel {
+    padding: 19px;
+  }
+
+  .export-panel {
+    grid-column: auto;
+    display: flex;
+    align-items: stretch;
+  }
+
+  .export-panel .panel-heading {
+    margin-bottom: 12px;
+  }
+
+  .export-art {
+    display: grid;
+    height: 150px;
+  }
+
+  .download-button {
+    margin-top: 18px;
+  }
+
+  .export-note {
+    margin-top: 9px;
+  }
+
+  .export-tip {
+    margin-top: 18px;
+  }
+
+  .preview-hint {
+    display: none;
+  }
+}

@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080d0b" />
+    <title>Card Editor | MerryCard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/editor.css" />
+  </head>
+  <body>
+    <div class="page-grain" aria-hidden="true"></div>
+    <header class="site-header">
+      <div class="nav-container">
+        <a href="index.html" class="brand" aria-label="MerryCard home">
+          <svg
+            class="brand-mark"
+            viewBox="0 0 40 40"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M20 4L12 16H16L9 26H16L11 35H29L24 26H31L24 16H28L20 4Z"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M20 4V1.8M18.5 36V39"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+            <circle cx="20" cy="19" r="1.5" fill="#C6A66A" />
+          </svg>
+          <span>Merry<span class="brand-light">Card</span></span>
+        </a>
+        <button
+          class="mobile-menu-button"
+          id="mobileMenuButton"
+          aria-label="Open navigation"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" fill="none">
+            <path
+              d="M4 7H20M4 12H20M4 17H20"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+        <nav class="main-nav" id="mainNav">
+          <a href="index.html" class="nav-link">Home</a
+          ><a href="gallery.html" class="nav-link active">Explore designs</a
+          ><a href="index.html#how-it-works" class="nav-link">How it works</a
+          ><a href="index.html#support" class="nav-link">Support</a>
+        </nav>
+        <div class="nav-actions">
+          <a href="gallery.html" class="button button-small">Change design</a>
+        </div>
+      </div>
+    </header>
+    <div class="christmas-lights" aria-hidden="true">
+      <div class="light-wire"></div>
+      <div class="lights-row">
+        <span class="bulb bulb-red"></span><span class="bulb bulb-gold"></span
+        ><span class="bulb bulb-green"></span
+        ><span class="bulb bulb-blue"></span><span class="bulb bulb-red"></span
+        ><span class="bulb bulb-gold"></span
+        ><span class="bulb bulb-green"></span
+        ><span class="bulb bulb-blue"></span><span class="bulb bulb-red"></span
+        ><span class="bulb bulb-gold"></span>
+      </div>
+    </div>
+    <div class="snow-container" id="snowContainer" aria-hidden="true"></div>
+
+    <main class="editor-page">
+      <div class="editor-heading">
+        <div>
+          <span class="eyebrow"
+            ><span class="eyebrow-line"></span> YOUR LITTLE CREATION
+            STUDIO</span
+          >
+          <h1>Make it <em>personal.</em></h1>
+          <p>Give your Christmas wishes a personal touch.</p>
+        </div>
+        <a class="back-link" href="gallery.html">← Back to gallery</a>
+      </div>
+      <div class="editor-layout">
+        <aside class="editor-panel tools-panel">
+          <div class="panel-heading">
+            <span class="panel-step">01</span>
+            <div>
+              <h2>Your message</h2>
+              <p>Make the words yours</p>
+            </div>
+          </div>
+          <label class="field-label" for="kickerInput">Small heading</label
+          ><input
+            id="kickerInput"
+            type="text"
+            maxlength="45"
+            placeholder="SEASON'S GREETINGS"
+          />
+          <label class="field-label" for="titleInput">Main message</label
+          ><textarea
+            id="titleInput"
+            rows="3"
+            maxlength="90"
+            placeholder="Merry Christmas"
+          ></textarea>
+          <label class="field-label" for="subtitleInput">Personal note</label
+          ><textarea
+            id="subtitleInput"
+            rows="3"
+            maxlength="120"
+            placeholder="Wishing you warmth and wonder."
+          ></textarea>
+          <label class="field-label" for="signatureInput">Your signature</label>
+          <input
+            id="signatureInput"
+            type="text"
+            maxlength="35"
+            placeholder="Your name"
+            value="Your Name"
+          />
+          <div class="panel-divider"></div>
+          <div class="panel-heading compact">
+            <span class="panel-step">02</span>
+            <div>
+              <h2>Appearance</h2>
+              <p>Fine-tune your card</p>
+            </div>
+          </div>
+          <label class="field-label" for="backgroundInput"
+            >Card background</label
+          >
+          <div class="color-field">
+            <input id="backgroundInput" type="color" value="#14251f" /><span
+              id="backgroundValue"
+              >#14251F</span
+            >
+          </div>
+          <label class="field-label" for="textColorInput">Text colour</label>
+          <div class="color-field">
+            <input id="textColorInput" type="color" value="#f5ead7" /><span
+              id="textColorValue"
+              >#F5EAD7</span
+            >
+          </div>
+          <label class="field-label" for="accentInput">Accent colour</label>
+          <div class="color-field">
+            <input id="accentInput" type="color" value="#c9aa72" /><span
+              id="accentValue"
+              >#C9AA72</span
+            >
+          </div>
+          <label class="field-label" for="fontSizeInput"
+            >Main message size <span id="fontSizeValue">42px</span></label
+          ><input
+            id="fontSizeInput"
+            class="range-input"
+            type="range"
+            min="26"
+            max="58"
+            value="42"
+          />
+          <button class="reset-button" id="resetButton" type="button">
+            ↺ Reset this design
+          </button>
+        </aside>
+
+        <section class="preview-area" aria-label="Card preview">
+          <div class="preview-topline">
+            <span><span class="live-dot"></span> LIVE PREVIEW</span
+            ><span class="preview-hint">Your changes appear instantly</span>
+          </div>
+          <div class="card-stage">
+            <article class="christmas-card" id="christmasCard">
+              <div class="card-inner-border"></div>
+              <div class="card-top-star" aria-hidden="true">✦</div>
+              <div class="card-content">
+                <span class="card-kicker" id="cardKicker"
+                  >SEASON'S GREETINGS</span
+                >
+                <div class="card-ornament" aria-hidden="true">
+                  <span></span><i>✦</i><span></span>
+                </div>
+                <h2 class="card-title" id="cardTitle">
+                  Winter<br />Wonderland
+                </h2>
+                <div class="card-rule"></div>
+                <p class="card-subtitle" id="cardSubtitle">
+                  Wishing you warmth and wonder.
+                </p>
+                <span class="card-signature" id="cardSignature">From — Your Name</span>
+              </div>
+              <div class="card-corner corner-tl"></div>
+              <div class="card-corner corner-br"></div>
+            </article>
+          </div>
+          <div class="preview-caption">
+            <span>MADE WITH A LITTLE CHRISTMAS MAGIC</span
+            ><span>4 × 5 CARD</span>
+          </div>
+        </section>
+
+        <aside class="editor-panel export-panel">
+          <div class="panel-heading">
+            <span class="panel-step">03</span>
+            <div>
+              <h2>Ready to share?</h2>
+              <p>Save your finished card</p>
+            </div>
+          </div>
+          <div class="export-art" aria-hidden="true">
+            <div class="export-mini-card">
+              <span>✦</span><strong>Merry<br />Christmas</strong><i></i>
+            </div>
+          </div>
+          <h3 class="export-title">A little joy, ready to go.</h3>
+          <p class="export-description">
+            Download your design as a high-quality PNG and share it with someone
+            special.
+          </p>
+          <button class="download-button" id="downloadButton" type="button">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M12 3V15M7 10L12 15L17 10M4 19H20"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            Download PNG
+          </button>
+          <p class="export-note" id="exportStatus">
+            High-quality image · Free to use
+          </p>
+          <div class="export-tip">
+            <span>✧</span>
+            <p>
+              Tip: Keep your message short and heartfelt. Sometimes the simplest
+              wishes mean the most.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <audio id="backgroundMusic" loop preload="none">
+      <source src="assets/music/christmas-instrumental.mp3" type="audio/mpeg" />
+    </audio>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="js/editor.js"></script>
+  </body>
+</html>

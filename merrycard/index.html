@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d0b">
+
+  <title>MerryCard — Create a Little Christmas Magic</title>
+  <meta name="description" content="Create beautiful, personalized Christmas cards for the people you love. Choose a design, customize it, and share the joy.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- Decorative background -->
+  <div class="page-grain" aria-hidden="true"></div>
+  <div class="snow-container" id="snowContainer" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="nav-container">
+
+      <a href="index.html" class="brand" aria-label="MerryCard home">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M20 4L12 16H16L9 26H16L11 35H29L24 26H31L24 16H28L20 4Z"
+                stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M20 4V1.8M18.5 36V39" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="20" cy="19" r="1.5" fill="#C6A66A"/>
+        </svg>
+        <span>Merry<span class="brand-light">Card</span></span>
+      </a>
+
+      <button class="mobile-menu-button" id="mobileMenuButton"
+              aria-label="Open navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor"
+                stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="gallery.html" class="nav-link">Explore designs</a>
+        <a href="#how-it-works" class="nav-link">How it works</a>
+        <a href="support.html" class="nav-link">Support</a>
+      </nav>
+
+      <div class="nav-actions">
+
+        <button class="music-button" id="musicToggle" type="button"
+                aria-label="Play Christmas music">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M9 18V5L20 3V16" stroke="currentColor"
+                  stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="6" cy="18" r="3" stroke="currentColor" stroke-width="1.6"/>
+            <circle cx="17" cy="16" r="3" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+          <span id="musicLabel">Play music</span>
+        </button>
+
+        <a href="gallery.html" class="button button-small">
+          Create a card
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 10H16M10 4L16 10L10 16" stroke="currentColor"
+                  stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Christmas lights: directly below navbar -->
+  <div class="christmas-lights" aria-hidden="true">
+    <div class="light-wire"></div>
+    <div class="lights-row">
+      <span class="bulb bulb-red"></span>
+      <span class="bulb bulb-gold"></span>
+      <span class="bulb bulb-green"></span>
+      <span class="bulb bulb-blue"></span>
+      <span class="bulb bulb-red"></span>
+      <span class="bulb bulb-gold"></span>
+      <span class="bulb bulb-green"></span>
+      <span class="bulb bulb-blue"></span>
+      <span class="bulb bulb-red"></span>
+      <span class="bulb bulb-gold"></span>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-container">
+
+        <div class="hero-copy">
+
+          <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            A season made for sharing
+          </div>
+
+          <h1>
+            Make this Christmas
+            <span>a little more</span>
+            <em>personal.</em>
+          </h1>
+
+          <p class="hero-description">
+            Some wishes deserve more than a message.
+            Create a beautiful Christmas card, make it yours,
+            and send a little warmth to someone special.
+          </p>
+
+          <div class="hero-actions">
+            <a href="gallery.html" class="button">
+              Create your card
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4 10H16M10 4L16 10L10 16" stroke="currentColor"
+                      stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+
+            <a href="gallery.html" class="text-link">
+              Explore the collection
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="hero-note">
+            <span class="note-star">✳</span>
+            Free to create. Made to be shared.
+          </div>
+
+        </div>
+
+        <!-- Original vector card artwork -->
+        <div class="hero-art" aria-label="Christmas greeting card illustrations">
+
+          <div class="art-sparkle sparkle-one"></div>
+          <div class="art-sparkle sparkle-two"></div>
+          <div class="art-sparkle sparkle-three"></div>
+
+          <div class="floating-card card-back">
+            <div class="back-card-inner">
+              <svg viewBox="0 0 240 320" fill="none" aria-hidden="true">
+                <rect x="1" y="1" width="238" height="318" rx="3"
+                      stroke="#D4C7A6" stroke-width="1"/>
+                <circle cx="120" cy="98" r="49" stroke="#D4C7A6" stroke-width="1"/>
+                <path d="M120 55L93 103H105L83 139H157L135 103H147L120 55Z"
+                      fill="#315A48"/>
+                <path d="M120 72V139" stroke="#D4C7A6" stroke-width="1"/>
+                <path d="M103 119H137" stroke="#D4C7A6" stroke-width="1"/>
+                <path d="M120 50V43M120 145V153" stroke="#C6A66A" stroke-width="1.5"/>
+                <text x="120" y="208" text-anchor="middle" fill="#315A48"
+                      font-family="Georgia,serif" font-size="19">Season's</text>
+                <text x="120" y="232" text-anchor="middle" fill="#315A48"
+                      font-family="Georgia,serif" font-size="19">Greetings</text>
+                <path d="M90 252H150" stroke="#C6A66A"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="floating-card card-front">
+            <div class="front-card-border">
+
+              <div class="card-top-label">A WISH FOR YOU</div>
+
+              <svg class="main-tree" viewBox="0 0 180 220" fill="none" aria-hidden="true">
+                <path d="M90 15L67 57H78L48 99H67L35 143H145L113 99H132L102 57H113L90 15Z"
+                      fill="#315B46"/>
+                <path d="M90 38L73 70M90 78L60 113M90 113L49 143"
+                      stroke="#527A61" stroke-width="1.3" stroke-linecap="round"/>
+                <path d="M90 38L107 70M90 78L120 113M90 113L131 143"
+                      stroke="#527A61" stroke-width="1.3" stroke-linecap="round"/>
+                <path d="M81 143H99V165H81V143Z" fill="#9A7149"/>
+                <path d="M90 8V1" stroke="#B99A60" stroke-width="2" stroke-linecap="round"/>
+                <path d="M90 0L93 6L100 7L95 12L96 19L90 16L84 19L85 12L80 7L87 6L90 0Z"
+                      fill="#C6A66A"/>
+                <circle cx="68" cy="100" r="3" fill="#D4B978"/>
+                <circle cx="111" cy="118" r="3" fill="#D4B978"/>
+                <circle cx="90" cy="80" r="3" fill="#D4B978"/>
+              </svg>
+
+              <div class="front-card-title">Merry</div>
+              <div class="front-card-title front-card-title-second">Christmas</div>
+
+              <div class="front-card-message">
+                May your days be filled with<br>
+                warmth, wonder and joy.
+              </div>
+
+              <div class="card-bottom-ornament">
+                <span></span>
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M10 1L12 7L18 10L12 12L10 19L7 12L1 10L7 7L10 1Z"
+                        fill="#B99A60"/>
+                </svg>
+                <span></span>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="art-caption">
+            <span class="caption-dot"></span>
+            A little something made by you
+          </div>
+
+        </div>
+      </div>
+
+      <div class="hero-bottom-decoration" aria-hidden="true">
+        <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+          <path d="M0 55C260 15 430 85 720 48C1010 10 1220 65 1440 30"
+                stroke="#C6A66A" stroke-opacity=".28" stroke-width="1" fill="none"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Trust strip -->
+    <section class="benefit-strip">
+
+      <div class="benefit-item">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3L19 6V11C19 15.5 16 19 12 21C8 19 5 15.5 5 11V6L12 3Z"
+                stroke="currentColor" stroke-width="1.5"/>
+          <path d="M9 12L11 14L15 10" stroke="currentColor"
+                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Completely free to use
+      </div>
+
+      <span class="benefit-divider"></span>
+
+      <div class="benefit-item">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="4" y="4" width="16" height="16" rx="2"
+                stroke="currentColor" stroke-width="1.5"/>
+          <path d="M8 15L11 12L13 14L17 9" stroke="currentColor"
+                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Your card, your creativity
+      </div>
+
+      <span class="benefit-divider"></span>
+
+      <div class="benefit-item">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3V15M7 10L12 15L17 10M5 19H19"
+                stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Download and share
+      </div>
+
+    </section>
+
+    <!-- Featured collection -->
+    <section class="collection-section">
+      <div class="section-container">
+
+        <div class="section-heading">
+          <div>
+
+            <div class="eyebrow">
+              <span class="eyebrow-line"></span>
+              The Christmas collection
+            </div>
+
+            <h2>Find a card that <em>feels like you.</em></h2>
+            <p>Thoughtful designs for the people who make your season special.</p>
+
+          </div>
+
+          <a href="gallery.html" class="text-link collection-link">
+            View all designs <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="featured-grid">
+
+          <a href="editor.html?template=classic" class="featured-card">
+            <div class="featured-preview preview-classic">
+              <div class="preview-frame">
+                <span class="preview-kicker">THE CLASSIC EDITION</span>
+
+                <svg viewBox="0 0 130 145" fill="none" aria-hidden="true">
+                  <path d="M65 7L49 38H56L35 68H49L26 101H104L81 68H95L74 38H81L65 7Z"
+                        fill="#244D3C"/>
+                  <path d="M65 25V104M49 68H81" stroke="#C6A66A" stroke-width="1.3"/>
+                  <path d="M65 7V1" stroke="#C6A66A"/>
+                  <circle cx="48" cy="70" r="3" fill="#C6A66A"/>
+                  <circle cx="79" cy="86" r="3" fill="#C6A66A"/>
+                  <rect x="59" y="101" width="12" height="16" fill="#A57C4D"/>
+                </svg>
+
+                <h3>Merry Christmas</h3>
+                <span class="preview-small">Wishing you a season of joy</span>
+              </div>
+            </div>
+
+            <div class="featured-meta">
+              <div>
+                <h3>Classic Christmas</h3>
+                <span>Traditional · Elegant</span>
+              </div>
+              <span class="card-arrow">↗</span>
+            </div>
+          </a>
+
+          <a href="editor.html?template=winter" class="featured-card">
+            <div class="featured-preview preview-winter">
+              <div class="preview-frame">
+                <span class="preview-kicker">A WINTER WISH</span>
+
+                <svg viewBox="0 0 150 130" fill="none" aria-hidden="true">
+                  <path d="M25 95L60 34L95 95H25Z" fill="#7897A4"/>
+                  <path d="M73 95L110 22L145 95H73Z" fill="#557888"/>
+                  <path d="M60 34L49 53L60 48L70 53L60 34Z" fill="#F8F6F0"/>
+                  <path d="M110 22L98 46L110 40L122 46L110 22Z" fill="#F8F6F0"/>
+                  <path d="M10 99H140" stroke="#F8F6F0" stroke-width="2"/>
+                  <circle cx="25" cy="20" r="2" fill="#F8F6F0"/>
+                  <circle cx="135" cy="15" r="2" fill="#F8F6F0"/>
+                  <circle cx="45" cy="8" r="1.5" fill="#F8F6F0"/>
+                </svg>
+
+                <h3>Winter Wishes</h3>
+                <span class="preview-small">A season of peace and wonder</span>
+              </div>
+            </div>
+
+            <div class="featured-meta">
+              <div>
+                <h3>Winter Wonderland</h3>
+                <span>Winter · Peaceful</span>
+              </div>
+              <span class="card-arrow">↗</span>
+            </div>
+          </a>
+
+          <a href="editor.html?template=minimal" class="featured-card">
+            <div class="featured-preview preview-minimal">
+              <div class="preview-frame">
+                <span class="preview-kicker">SIMPLE MOMENTS</span>
+
+                <svg viewBox="0 0 120 145" fill="none" aria-hidden="true">
+                  <path d="M60 15L39 54H48L27 87H93L72 54H81L60 15Z"
+                        stroke="#456B53" stroke-width="1.6" stroke-linejoin="round"/>
+                  <path d="M60 15V119M47 87H73" stroke="#456B53" stroke-width="1.3"/>
+                  <path d="M54 119H66V130H54V119Z" fill="#B99A60"/>
+                  <circle cx="60" cy="8" r="3" fill="#B99A60"/>
+                </svg>
+
+                <h3>Season of Joy</h3>
+                <span class="preview-small">Less, but more meaningful</span>
+              </div>
+            </div>
+
+            <div class="featured-meta">
+              <div>
+                <h3>Christmas Minimal</h3>
+                <span>Minimal · Modern</span>
+              </div>
+              <span class="card-arrow">↗</span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="steps-section" id="how-it-works">
+      <div class="section-container">
+
+        <div class="center-heading">
+
+          <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            Made simple
+            <span class="eyebrow-line"></span>
+          </div>
+
+          <h2>A beautiful card, in <em>three little steps.</em></h2>
+          <p>No design experience needed. Just a little imagination.</p>
+
+        </div>
+
+        <div class="steps-grid">
+
+          <article class="step">
+            <span class="step-number">01</span>
+
+            <div class="step-icon">
+              <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <rect x="8" y="7" width="32" height="34" rx="3"
+                      stroke="currentColor" stroke-width="1.5"/>
+                <path d="M14 15H34M14 21H27M14 28H34M14 34H25"
+                      stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M32 26L37 31L32 36" stroke="#B99A60"
+                      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+
+            <h3>Choose your design</h3>
+            <p>Explore our Christmas collection and pick a design that speaks to you.</p>
+          </article>
+
+          <article class="step">
+            <span class="step-number">02</span>
+
+            <div class="step-icon">
+              <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <path d="M9 35L29 15L35 21L15 41H9V35Z"
+                      stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M26 18L32 24M8 8L10 13L15 15L10 17L8 22L6 17L1 15L6 13L8 8Z"
+                      stroke="#B99A60" stroke-width="1.4" stroke-linejoin="round"/>
+                <path d="M34 5L36 10L41 12L36 14L34 19L32 14L27 12L32 10L34 5Z"
+                      stroke="#B99A60" stroke-width="1.4" stroke-linejoin="round"/>
+              </svg>
+            </div>
+
+            <h3>Make it personal</h3>
+            <p>Add your message, names and little details to make the card yours.</p>
+          </article>
+
+          <article class="step">
+            <span class="step-number">03</span>
+
+            <div class="step-icon">
+              <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <path d="M24 6V30M15 21L24 30L33 21"
+                      stroke="currentColor" stroke-width="1.7"
+                      stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8 32V39H40V32"
+                      stroke="currentColor" stroke-width="1.7"
+                      stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M14 13H34" stroke="#B99A60" stroke-width="1.5"
+                      stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <h3>Share the happiness</h3>
+            <p>Download your finished card and send a little Christmas warmth.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Support -->
+    <section class="support-section" id="support">
+      <div class="support-container">
+
+        <div class="support-decoration" aria-hidden="true">
+          <svg viewBox="0 0 180 180" fill="none">
+            <path d="M90 10L102 61L145 32L119 77L171 83L121 99L153 141L106 116L90 170L74 116L27 141L59 99L9 83L61 77L35 32L78 61L90 10Z"
+                  stroke="#C6A66A" stroke-width="1.2" stroke-linejoin="round"/>
+            <circle cx="90" cy="90" r="24" stroke="#C6A66A" stroke-width="1.2"/>
+          </svg>
+        </div>
+
+        <div class="support-copy">
+
+          <div class="eyebrow eyebrow-light">
+            <span class="eyebrow-line"></span>
+            A little note from the creator
+          </div>
+
+          <h2>Good things grow when <em>we share them.</em></h2>
+
+          <p>
+            MerryCard is a small project made with a big love for
+            thoughtful little moments. If it helps you make someone
+            smile this Christmas, that already means a lot. And if
+            you'd like to support the work behind it, your kindness
+            would help this little idea grow into something even
+            more special.
+          </p>
+
+          <a href="support.html" class="button button-gold" id="supportButton">
+            Support MerryCard
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4 10H16M10 4L16 10L10 16" stroke="currentColor"
+                    stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+
+          <span class="support-small">Entirely optional. Always appreciated.</span>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+
+      <div class="footer-top">
+
+        <a href="index.html" class="brand footer-brand">
+          <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M20 4L12 16H16L9 26H16L11 35H29L24 26H31L24 16H28L20 4Z"
+                  stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <circle cx="20" cy="19" r="1.5" fill="#C6A66A"/>
+          </svg>
+          <span>Merry<span class="brand-light">Card</span></span>
+        </a>
+
+        <p>Thoughtful greetings. Beautifully personal.</p>
+
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="gallery.html">Designs</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="support.html">Support</a>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 MerryCard. Made with care.</span>
+        <span>A little Christmas magic, made by you.</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Background music -->
+  <audio id="backgroundMusic" loop preload="auto">
+    <source src="assets/music/christmas-instrumental.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="js/main.js"></script>
+
+</body>
+</html>
