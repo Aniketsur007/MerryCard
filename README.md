@@ -4,7 +4,7 @@
 
 ### 🔗 [Live demo: merrycard-studio.pages.dev](https://merrycard-studio.pages.dev/)
 
-[![MerryCard home page](screenshots/home.png)](https://merrycard-studio.pages.dev/)
+[![MerryCard home page](MerryCard-readme/screenshots/home.png)](https://merrycard-studio.pages.dev/)
 
 ## ✨ Features
 
@@ -19,7 +19,7 @@
 
 | Design gallery | Card editor |
 | --- | --- |
-| ![Design gallery](screenshots/gallery.png) | ![Card editor](screenshots/editor.png) |
+| ![Design gallery](MerryCard-readme/screenshots/gallery.png) | ![Card editor](MerryCard-readme/screenshots/editor.png) |
 
 ## 🚀 How it works
 
