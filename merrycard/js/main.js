@@ -160,20 +160,6 @@ function createSnowflakes() {
 createSnowflakes();
 
 
-// =========================================
-// SUPPORT BUTTON
-// =========================================
-
-const supportButton = document.getElementById("supportButton");
-
-supportButton.addEventListener("click", (event) => {
-  event.preventDefault();
-
-  // Replace this with your actual support URL later.
-  alert("Thank you for wanting to support MerryCard! The support link will be available soon.");
-});
-
-
 // MerryCard UPI copy button
 const copyUpiButton = document.getElementById("copyUpiButton");
 
