@@ -7,23 +7,25 @@
 const mobileMenuButton = document.getElementById("mobileMenuButton");
 const mainNav = document.getElementById("mainNav");
 
-mobileMenuButton.addEventListener("click", () => {
-  const isOpen = mainNav.classList.toggle("open");
+if (mobileMenuButton && mainNav) {
+  mobileMenuButton.addEventListener("click", () => {
+    const isOpen = mainNav.classList.toggle("open");
 
-  mobileMenuButton.setAttribute("aria-expanded", String(isOpen));
-  mobileMenuButton.setAttribute(
-    "aria-label",
-    isOpen ? "Close navigation" : "Open navigation"
-  );
-});
-
-// Close mobile navigation after selecting a link
-mainNav.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    mainNav.classList.remove("open");
-    mobileMenuButton.setAttribute("aria-expanded", "false");
+    mobileMenuButton.setAttribute("aria-expanded", String(isOpen));
+    mobileMenuButton.setAttribute(
+      "aria-label",
+      isOpen ? "Close navigation" : "Open navigation"
+    );
   });
-});
+
+  // Close mobile navigation after selecting a link
+  mainNav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      mainNav.classList.remove("open");
+      mobileMenuButton.setAttribute("aria-expanded", "false");
+    });
+  });
+}
 
 
 
@@ -35,75 +37,77 @@ const backgroundMusic = document.getElementById("backgroundMusic");
 const musicToggle = document.getElementById("musicToggle");
 const musicLabel = document.getElementById("musicLabel");
 
-let musicPlaying = false;
-let autoplayBlocked = false;
+if (backgroundMusic && musicToggle && musicLabel) {
+  let musicPlaying = false;
+  let autoplayBlocked = false;
 
-backgroundMusic.volume = 0.22;
+  backgroundMusic.volume = 0.22;
 
-function updateMusicButton() {
-  musicLabel.textContent = musicPlaying ? "Stop music" : "Play music";
+  function updateMusicButton() {
+    musicLabel.textContent = musicPlaying ? "Stop music" : "Play music";
 
-  musicToggle.setAttribute(
-    "aria-label",
-    musicPlaying ? "Stop Christmas music" : "Play Christmas music"
-  );
+    musicToggle.setAttribute(
+      "aria-label",
+      musicPlaying ? "Stop Christmas music" : "Play Christmas music"
+    );
 
-  musicToggle.setAttribute(
-    "aria-pressed",
-    String(musicPlaying)
-  );
-}
+    musicToggle.setAttribute(
+      "aria-pressed",
+      String(musicPlaying)
+    );
+  }
 
-async function startMusic() {
-  try {
-    await backgroundMusic.play();
+  async function startMusic() {
+    try {
+      await backgroundMusic.play();
 
-    musicPlaying = true;
-    autoplayBlocked = false;
+      musicPlaying = true;
+      autoplayBlocked = false;
 
-    updateMusicButton();
-  } catch (error) {
-    // Browser blocked autoplay.
-    // We'll retry after the visitor interacts.
-    autoplayBlocked = true;
+      updateMusicButton();
+    } catch (error) {
+      // Browser blocked autoplay.
+      // We'll retry after the visitor interacts.
+      autoplayBlocked = true;
+      musicPlaying = false;
+
+      updateMusicButton();
+    }
+  }
+
+  function stopMusic() {
+    backgroundMusic.pause();
     musicPlaying = false;
-
     updateMusicButton();
   }
-}
 
-function stopMusic() {
-  backgroundMusic.pause();
-  musicPlaying = false;
+  // Try automatic playback when the page loads.
+  startMusic();
+
+  // If autoplay is blocked, retry after the first user interaction.
+  function retryAutoplay() {
+    if (autoplayBlocked && !musicPlaying) {
+      startMusic();
+    }
+
+    document.removeEventListener("pointerdown", retryAutoplay);
+    document.removeEventListener("keydown", retryAutoplay);
+  }
+
+  document.addEventListener("pointerdown", retryAutoplay);
+  document.addEventListener("keydown", retryAutoplay);
+
+  // Music toggle
+  musicToggle.addEventListener("click", async () => {
+    if (musicPlaying) {
+      stopMusic();
+    } else {
+      await startMusic();
+    }
+  });
+
   updateMusicButton();
 }
-
-// Try automatic playback when the page loads.
-startMusic();
-
-// If autoplay is blocked, retry after the first user interaction.
-function retryAutoplay() {
-  if (autoplayBlocked && !musicPlaying) {
-    startMusic();
-  }
-
-  document.removeEventListener("pointerdown", retryAutoplay);
-  document.removeEventListener("keydown", retryAutoplay);
-}
-
-document.addEventListener("pointerdown", retryAutoplay);
-document.addEventListener("keydown", retryAutoplay);
-
-// Music toggle
-musicToggle.addEventListener("click", async () => {
-  if (musicPlaying) {
-    stopMusic();
-  } else {
-    await startMusic();
-  }
-});
-
-updateMusicButton();
 
 
 // =========================================
@@ -158,24 +162,3 @@ function createSnowflakes() {
 }
 
 createSnowflakes();
-
-
-// MerryCard UPI copy button
-const copyUpiButton = document.getElementById("copyUpiButton");
-
-if (copyUpiButton) {
-  copyUpiButton.addEventListener("click", async () => {
-    const upiId = "aniket-sur@ptaxis";
-
-    try {
-      await navigator.clipboard.writeText(upiId);
-      copyUpiButton.textContent = "Copied!";
-
-      setTimeout(() => {
-        copyUpiButton.textContent = "Copy";
-      }, 2000);
-    } catch (error) {
-      copyUpiButton.textContent = "Copy failed";
-    }
-  });
-}
